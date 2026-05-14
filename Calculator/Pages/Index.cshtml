@@ -1,0 +1,35 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "簡易電卓";
+}
+
+<h2 class="mb-3">課題4：簡易電卓</h2>
+
+<div class="mb-3">
+    <form method="post">
+        <div class="mb-3">
+            Value1 : <input type="number" asp-for="Value1" step="any" />
+        </div>
+
+        <div class="mb-3">
+            Value2 : <input type="number" asp-for="Value2" step="any" />
+        </div>
+
+        <div class="d-flex flex-row">
+            <button type="submit" class="btn btn-danger d-flex justify-content-center" style="width:1.5rem;" asp-page-handler="Sum">＋</button>
+            <button type="submit" class="btn btn-info d-flex justify-content-center" style="width:1.5rem;" asp-page-handler="Diff">－</button>
+            <button type="submit" class="btn btn-warning d-flex justify-content-center" style="width:1.5rem;" asp-page-handler="Product">×</button>
+            <button type="submit" class="btn btn-success d-flex justify-content-center" style="width:1.5rem;" asp-page-handler="Quotient">÷</button>
+        </div>
+
+    </form>
+
+</div>
+
+<div>
+    @if (Model.IsCalced)
+    {
+        <span>答え　：　@Model.Result</span>
+    }
+</div>
